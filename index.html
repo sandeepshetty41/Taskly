@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <title>Taskly — Your Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a href="#" class="brand">
+                <span class="brand-mark">T</span>
+                <span>taskly</span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-filter="all">
+                    <span class="nav-icon">▤</span>
+                    <span>All tasks</span>
+                    <span class="nav-count" id="sidebarTotal">0</span>
+                </button>
+
+                <button class="nav-item" data-filter="pending">
+                    <span class="nav-icon">◷</span>
+                    <span>Pending</span>
+                    <span class="nav-count" id="sidebarPending">0</span>
+                </button>
+
+                <button class="nav-item" data-filter="completed">
+                    <span class="nav-icon">✓</span>
+                    <span>Completed</span>
+                </button>
+
+                <button class="nav-item" data-filter="overdue">
+                    <span class="nav-icon">◴</span>
+                    <span>Overdue</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-label">PRIORITY</div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item" data-filter="high">
+                    <span class="priority-dot high-dot"></span>
+                    <span>High</span>
+                </button>
+
+                <button class="nav-item" data-filter="medium">
+                    <span class="priority-dot medium-dot"></span>
+                    <span>Medium</span>
+                </button>
+
+                <button class="nav-item" data-filter="low">
+                    <span class="priority-dot low-dot"></span>
+                    <span>Low</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-divider"></div>
+
+                <button id="themeToggle" class="theme-toggle">
+                    <span id="themeIcon">☾</span>
+                    <span id="themeText">Dark appearance</span>
+                </button>
+
+                <div class="sidebar-footer">
+                    <span class="status-dot"></span>
+                    Your personal workspace
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PERSONAL WORKSPACE</p>
+                    <h1 id="pageTitle">All tasks</h1>
+                    <p class="page-subtitle" id="pageSubtitle">
+                        Keep track of everything that matters.
+                    </p>
+                </div>
+
+                <div class="date-display" id="currentDate"></div>
+            </header>
+
+            <!-- Overview -->
+            <section class="overview">
+
+                <div class="overview-card">
+                    <span class="overview-label">Total tasks</span>
+                    <h2 id="totalTasks">0</h2>
+                    <span class="overview-note">All your tasks</span>
+                </div>
+
+                <div class="overview-card">
+                    <span class="overview-label">Completed</span>
+                    <h2 id="completedTasks">0</h2>
+                    <span class="overview-note">Tasks finished</span>
+                </div>
+
+                <div class="overview-card">
+                    <span class="overview-label">Pending</span>
+                    <h2 id="pendingTasks">0</h2>
+                    <span class="overview-note">Still in progress</span>
+                </div>
+
+            </section>
+
+            <!-- Progress -->
+            <section class="progress-section">
+                <div class="progress-heading">
+                    <span>Overall progress</span>
+                    <strong id="progressPercentage">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </section>
+
+            <!-- Add Task -->
+            <section class="task-creator">
+
+                <div class="section-heading">
+                    <div>
+                        <h2 id="formTitle">Create a task</h2>
+                        <p>Add something you want to get done.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What needs to be done?"
+                        maxlength="200"
+                        required
+                    >
+
+                    <div class="creator-options">
+
+                        <label>
+                            <span>Priority</span>
+                            <select id="priorityInput">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <span>Due date</span>
+                            <input type="date" id="dueDateInput">
+                        </label>
+
+                        <div class="creator-actions">
+                            <button type="submit" id="submitButton" class="primary-button">
+                                + Add task
+                            </button>
+
+                            <button type="button" id="cancelEditButton" class="secondary-button hidden">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Task List -->
+            <section class="tasks-section">
+
+                <div class="tasks-heading">
+                    <div>
+                        <h2>Tasks</h2>
+                        <p id="taskCountLabel">Your task list</p>
+                    </div>
+                </div>
+
+                <div class="task-toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search tasks..."
+                        >
+                    </div>
+
+                    <select id="filterInput" aria-label="Filter tasks">
+                        <option value="all">All tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="high">High priority</option>
+                        <option value="medium">Medium priority</option>
+                        <option value="low">Low priority</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+
+                </div>
+
+                <ul id="taskList" class="task-list"></ul>
+
+            </section>
+
+            <footer class="app-footer">
+                <span>Taskly</span>
+                <span>Make time for what matters.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
